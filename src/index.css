@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-gray-800 font-sans antialiased; margin: 0; }
+  h1,h2,h3,h4 { @apply font-heading; }
+  a { text-decoration: none; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-white font-heading font-semibold px-6 py-3 rounded-lg
+           hover:bg-gold-dark transition-colors duration-200 inline-flex items-center gap-2 text-sm;
+  }
+  .btn-outline-gold {
+    @apply border-2 border-gold text-gold font-heading font-semibold px-6 py-3 rounded-lg
+           hover:bg-gold hover:text-white transition-colors duration-200 inline-flex items-center gap-2 text-sm;
+  }
+  .btn-navy {
+    @apply bg-navy text-white font-heading font-semibold px-6 py-3 rounded-lg
+           hover:bg-navy-light transition-colors duration-200 inline-flex items-center gap-2 text-sm;
+  }
+  .section-pad { @apply py-20 px-5 md:px-10 lg:px-16; }
+  .section-title {
+    @apply font-heading font-bold text-3xl md:text-4xl text-gray-800 leading-tight;
+  }
+  .overline-label {
+    @apply text-gold font-semibold text-xs tracking-[0.25em] uppercase mb-3 block;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card overflow-hidden transition-shadow duration-300 hover:shadow-card-hover;
+  }
+}
+
+@layer utilities {
+  .anim-enter {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .anim-enter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
